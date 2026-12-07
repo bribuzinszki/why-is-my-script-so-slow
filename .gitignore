@@ -1,0 +1,4 @@
+results.json
+results.*.tmp
+__pycache__/
+.DS_Store

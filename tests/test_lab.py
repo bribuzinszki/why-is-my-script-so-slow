@@ -2,6 +2,7 @@
 
     python -m unittest
 """
+import io
 import unittest
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from unittest import mock
@@ -10,6 +11,7 @@ from lab import results, server
 from lab.client import TooManyRequests, fetch_board, fetch_politely, list_boards
 from lab.data import NUM_BOARDS, make_boards, make_postings
 from lab.scoring import score_posting
+from lab.timing import BAR_WIDTH, bar, bars
 from step3_threads import fetch_all
 
 
@@ -67,6 +69,25 @@ class TestScoring(unittest.TestCase):
         with ProcessPoolExecutor(max_workers=2) as pool:
             in_parallel = list(pool.map(score_posting, postings, chunksize=10))
         self.assertEqual(in_parallel, [score_posting(p) for p in postings])
+
+
+class TestBars(unittest.TestCase):
+    def test_longer_time_fills_the_width(self):
+        self.assertEqual(bar(20.2, 20.2), "▄" * BAR_WIDTH)
+
+    def test_tiny_time_stays_visible(self):
+        self.assertEqual(bar(0.1, 20.2), "▄")
+
+    def test_zero_draws_nothing(self):
+        self.assertEqual(bar(0.0, 20.2), "")
+        self.assertEqual(bar(0.0, 0.0), "")
+
+    def test_plain_characters_where_blocks_cant_be_shown(self):
+        ascii_only = io.TextIOWrapper(io.BytesIO(), encoding="ascii")
+        with mock.patch("sys.stdout", ascii_only):
+            drawn = bars(20.2, 0.1)
+        self.assertIn("#" * BAR_WIDTH, drawn)
+        drawn.encode("ascii")  # would raise if a block character slipped through
 
 
 class TestCheck(unittest.TestCase):

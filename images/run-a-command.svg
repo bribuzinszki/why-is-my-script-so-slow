@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="162" viewBox="0 0 640 162" role="img" aria-label="Typing python3 --version into a terminal and pressing Enter">
+<title>Typing python3 --version into a terminal and pressing Enter</title>
+<style>
+    .t { font-family: SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace; font-size: 18px; }
+    .label { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+    .key { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; }
+    /* the finished state is the default, so "reduce motion" simply shows it */
+    #typing { transform: translateX(183.6px); animation: typing 7.0s infinite; }
+    #cursor1 { opacity: 0; animation: cursor1 7.0s infinite; }
+    #after { opacity: 1; animation: after 7.0s infinite; }
+    #enter { opacity: 0; transform-box: fill-box; transform-origin: center; animation: enter 7.0s infinite; }
+    #cursor2 { animation: blink 1s step-end infinite; }
+    @keyframes typing {
+      0%, 12.86% { transform: translateX(0); animation-timing-function: steps(17, end); }
+      34.29%, 100% { transform: translateX(183.6px); }
+    }
+    @keyframes cursor1 {
+      0% { opacity: 1; animation-timing-function: step-end; }
+      6.43% { opacity: 0; animation-timing-function: step-end; }
+      12.86%, 42.71% { opacity: 1; animation-timing-function: step-end; }
+      42.86%, 100% { opacity: 0; }
+    }
+    @keyframes after {
+      0%, 42.71% { opacity: 0; animation-timing-function: step-end; }
+      42.86%, 92.86% { opacity: 1; }
+      97.86%, 100% { opacity: 0; }
+    }
+    @keyframes enter {
+      0%, 39.86% { opacity: 0; transform: scale(1); }
+      40.00% { opacity: 1; transform: scale(1); }
+      41.71% { opacity: 1; transform: scale(0.9); }
+      44.29% { opacity: 1; transform: scale(1); }
+      52.86% { opacity: 1; }
+      57.14%, 100% { opacity: 0; }
+    }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      #typing, #cursor1, #after, #enter, #cursor2 { animation: none; }
+    }
+    </style>
+<rect width="640" height="162" rx="10" fill="#333333"/>
+<path d="M10 0 H630 A10 10 0 0 1 640 10 V34 H0 V10 A10 10 0 0 1 10 0 Z" fill="#3c3b3b"/>
+<text x="16" y="22" class="label" fill="#bdbdbd">&gt;_ TERMINAL</text>
+<text x="22.0" y="70" class="t" fill="#7cc4b6" textLength="259.2" lengthAdjust="spacingAndGlyphs">why-is-my-script-so-slow</text>
+<text x="292.0" y="70" class="t" fill="#bdbdbd" textLength="10.8" lengthAdjust="spacingAndGlyphs">%</text>
+<text x="313.6" y="70" class="t" fill="#ffffff" textLength="183.6" lengthAdjust="spacingAndGlyphs" font-weight="700">python3 --version</text>
+<g id="typing"><rect x="313.6" y="52" width="187.6" height="26" fill="#333333"/><rect id="cursor1" x="313.6" y="53" width="10.8" height="20.7" fill="#e9e9e9"/></g>
+<g id="enter"><rect x="523.2" y="49" width="86" height="28" rx="5" fill="#c2335b"/><text x="566.2" y="68" class="key" fill="#ffffff" text-anchor="middle">Enter ↵</text></g>
+<g id="after">
+<text x="22.0" y="102" class="t" fill="#e9e9e9" textLength="140.4" lengthAdjust="spacingAndGlyphs">Python 3.12.4</text>
+<text x="22.0" y="134" class="t" fill="#7cc4b6" textLength="259.2" lengthAdjust="spacingAndGlyphs">why-is-my-script-so-slow</text>
+<text x="292.0" y="134" class="t" fill="#bdbdbd" textLength="10.8" lengthAdjust="spacingAndGlyphs">%</text>
+<rect id="cursor2" x="313.6" y="117" width="10.8" height="20.7" fill="#e9e9e9"/>
+</g>
+</svg>

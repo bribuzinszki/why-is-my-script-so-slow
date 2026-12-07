@@ -35,11 +35,15 @@ People who build with AI assistants but might not be fluent in reading or writin
 - **Mac:** open the Terminal app, type `cd ` (with a space after it), drag the lesson folder into the Terminal window, and press Enter.
 - **Windows:** open the lesson folder in File Explorer, click the address bar at the top, type `powershell`, and press Enter.
 
-**3. Check your Python.** Type:
+**3. Check your Python.** Run this command in your terminal: type it, or copy and paste it, then press Enter. (To copy it on GitHub, hover over the box below and click the copy icon on its right.)
 
 ```bash
 python3 --version
 ```
+
+![Animation: in a terminal, python3 --version is typed after the prompt and the Enter key is pressed. The terminal answers with Python 3.12.4, then shows a new prompt.](images/run-a-command.svg)
+
+Your terminal may look a little different, but it works the same way. Every command in this lesson runs like this one.
 
 On Windows, type `python` or `py` instead of `python3`, here and in every command below.
 
@@ -106,7 +110,11 @@ It reads 40 job boards one at a time, scores all 1,000 postings one at a time, a
 
 ```text
 Fetching: 20.2 s on the clock, 0.1 s of CPU work -> mostly WAITING
+  clock  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   20.2 s
+  CPU    ▄                                   0.1 s
 Scoring: 7.4 s on the clock, 7.4 s of CPU work -> mostly COMPUTING
+  clock  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄    7.4 s
+  CPU    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄    7.4 s
 ```
 
 Your numbers will differ. The *pattern* won't.
@@ -119,6 +127,8 @@ Now look at what step 1 printed. Each part was timed with two clocks, and the ga
 - **CPU time:** how long the processor actually worked for your script.
 
 Fetching took 20 seconds, and the processor worked for 0.1 of them. The rest was waiting for each board to answer. Scoring took 7.4 seconds, and the processor worked for all 7.4.
+
+The two bars under each line show the same numbers at a glance. A long clock bar over a tiny CPU bar means waiting. Two bars of about the same length mean computing.
 
 | | The script is... | What helps |
 |---|---|---|
@@ -163,6 +173,8 @@ python3 step3_threads.py
 
 ```text
 Fetching: 2.9 s on the clock, 0.1 s of CPU work -> mostly WAITING
+  clock  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄    2.9 s
+  CPU    ▄                                   0.1 s
 ```
 
 With 8 threads, they overlap, and 20 seconds become 3. At this point, it is important to emphasize that threads overlap the *waiting*, not the Python work. Sending a request and reading the answer needs Python's lock, the GIL. This lock is like a permission that a thread has to acquire for computing and only one thread can hold it at a time. So the Python work takes turns, one thread after another. A thread that's waiting for its board doesn't need the lock, so all of them can wait at once.
@@ -195,11 +207,17 @@ python3 step4a_score_threads.py
 
 ```text
 One at a time: 7.5 s on the clock, 7.5 s of CPU work -> mostly COMPUTING
+  clock  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄    7.5 s
+  CPU    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄    7.5 s
 8 threads: 7.5 s on the clock, 7.5 s of CPU work -> mostly COMPUTING
+  clock  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄    7.5 s
+  CPU    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄    7.5 s
 Speed-up from threads: 1.0x
 ```
 
 Eight threads, and no gain, but this is no surprise. You might remember the GIL, the lock that a thread has to acquire for computing. A waiting thread lets go of that permission to hand it over to another thread while it is idle. A computing thread never waits, so the threads take turns.
+
+> If CPU time comes out slightly higher than the clock time, that's the cost of the threads taking turns: switching between them is extra work.
 
 If threads can't speed things up for you anymore, processes might. Processes are separate copies of Python, and each holds its own lock, so they really do work side by side. The code looks almost the same as in step 3. Only the workers change: `ProcessPoolExecutor()` is a pool whose workers are processes, by default one per processor core:
 
@@ -209,6 +227,8 @@ python3 step4b_score_processes.py
 
 ```text
 Fetching: 2.9 s on the clock, 0.1 s of CPU work -> mostly WAITING
+  clock  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄    2.9 s
+  CPU    ▄                                   0.1 s
 Scoring: 1.4 s on the clock
 ```
 
